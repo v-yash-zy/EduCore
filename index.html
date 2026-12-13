@@ -11,16 +11,17 @@
 header{background:linear-gradient(135deg,#061a34,#0b4b91);color:#fff;padding:26px 18px 38px;text-align:center;border-bottom:5px solid var(--gold)}
 .pill{display:inline-block;background:var(--gold);color:#101820;border-radius:30px;padding:7px 18px;font-weight:800;font-size:.9rem}
 .brand{font-size:clamp(2.7rem,10vw,5rem);font-weight:900;letter-spacing:2px;margin:14px 0 0}.brand span{color:var(--gold)}
-header p{margin:3px 0;color:#eaf2ff}main{max-width:1000px;margin:auto;padding:22px 16px}
+header p{margin:3px 0;color:#eaf2ff}main{max-width:900px;margin:auto;padding:22px 16px}
 h2{color:var(--blue);margin:0 0 12px;font-size:1.55rem}
 .intro,.features,.contact{background:white;border:1px solid #d9e4f2;border-radius:18px;padding:22px;margin:0 0 20px;box-shadow:0 8px 24px #08254a0b}
 .center{text-align:center}.classline{background:#0b4b91;color:white;border:2px solid var(--gold);border-radius:30px;padding:10px 16px;font-weight:800;font-size:1.25rem;margin:20px 0}
-.batches{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.batches{display:grid;grid-template-columns:1fr;gap:12px;max-width:650px;margin:auto}
 .batch{background:white;border:2px solid var(--gold);border-radius:15px;overflow:hidden;box-shadow:0 6px 18px #08254a12}
-.batch button{display:block;width:100%;border:0;background:var(--blue);color:white;text-align:center;padding:12px 8px;font-size:1.15rem;font-weight:800;cursor:pointer}
+.batch button{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:var(--blue);color:white;text-align:left;padding:18px 20px;font-size:1.12rem;font-weight:800;cursor:pointer}
 .batch button:focus-visible{outline:3px solid var(--gold);outline-offset:-4px}
-.batch .body{padding:15px;text-align:center}.time{font-weight:800;font-size:1.12rem}.fee{font-weight:800;margin-top:8px}.fee span{color:#a66b13}
-.details{display:none;text-align:left;border-top:1px solid #d9e4f2;padding:14px;background:#f8fbff}.details.open{display:block}.details p{margin:6px 0}.hint{color:var(--muted);font-size:.9rem;margin:4px 0 15px}
+.symbol{font-size:1.5rem;color:#ffe0a0}.details{display:none;padding:18px 20px;background:#f8fbff;border-top:1px solid #d9e4f2}.details.open{display:block}
+.details p{margin:8px 0}.details strong{color:#0b4b91}.enquire{display:inline-block;color:white;background:#169b62;text-decoration:none;font-weight:800;padding:10px 15px;border-radius:24px;margin-top:10px}
+.hint{color:var(--muted);font-size:.92rem;margin:0 0 14px}
 ul{padding-left:22px;margin-bottom:0}li{margin:9px 0}.teacher{background:#fff7e8;border:1px solid #f0d08d;border-radius:30px;padding:12px 18px;display:inline-block;margin-top:16px}
 .contact{background:var(--navy);color:white;text-align:center;border:0}.contact h2{color:var(--gold)}.phone{font-size:clamp(1.3rem,5vw,2rem);font-weight:900}.contact a{color:white;text-decoration:none}.cta{display:inline-block;background:#1eaa70;padding:11px 18px;border-radius:30px;margin:12px 5px;font-weight:800}
 .small{color:#d8e5f5;font-size:.95rem}.footer{text-align:center;color:var(--muted);padding:12px;font-size:.85rem}
@@ -41,50 +42,41 @@ ul{padding-left:22px;margin-bottom:0}li{margin:9px 0}.teacher{background:#fff7e8
 <div class="teacher"><b>Taught by Yashvardhan</b><br>B.Sc. Computer Science Scholar, GM University (Sambalpur)</div>
 </section>
 <section>
-<h2 class="center">Our Batches &amp; Monthly Fees</h2>
-<p class="hint center">Tap any batch to view its details.</p>
+<h2 class="center">Choose Your Batch</h2>
+<p class="hint center">Tap a batch name to view fees, timing and other details.</p>
 <div class="batches">
 <article class="batch">
-<button type="button" aria-expanded="false" aria-controls="batch1" onclick="toggleBatch(this,'batch1')">BATCH 1 · CLASS 6 &amp; 7 (CBSE)　＋</button>
-<div class="body"><div class="time">7:00 PM – 8:00 PM</div>All Subjects Revision<div class="fee"><span>Fee:</span> ₹820 / Month</div></div>
-<div class="details" id="batch1"><b>Batch 1 Details</b><p>Classes: 6 &amp; 7 (CBSE)</p><p>Timing: 7:00 PM – 8:00 PM</p><p>Coverage: All subjects revision</p><p>Monthly fee: ₹820</p><p>Special focus: Maths, Science, English &amp; Computer Applications</p><p>Maximum 10 students for personal attention.</p><a href="https://wa.me/919437733688?text=Hello%2C%20I%20want%20to%20enquire%20about%20EduCore%20Batch%201%20(Class%206%20%26%207%20CBSE)." style="color:#0754ad;font-weight:800">Enquire about this batch on WhatsApp</a></div>
+<button type="button" aria-expanded="false" aria-controls="details1" onclick="toggleDetails(this,'details1')"><span>Batch 1 · Class 6 &amp; 7 (CBSE)</span><span class="symbol">＋</span></button>
+<div class="details" id="details1"><p><strong>Board:</strong> CBSE</p><p><strong>Classes:</strong> 6 &amp; 7</p><p><strong>Timing:</strong> 7:00 PM – 8:00 PM</p><p><strong>Coverage:</strong> All subjects revision</p><p><strong>Monthly fee:</strong> ₹820</p><p><strong>Special focus:</strong> Maths, Science, English &amp; Computer Applications</p><p><strong>Batch strength:</strong> Maximum 10 students for personal attention</p><a class="enquire" href="https://wa.me/919437733688?text=Hello%2C%20I%20want%20to%20enquire%20about%20Batch%201%20Class%206%20%26%207%20CBSE%20at%20EduCore.">Enquire on WhatsApp</a></div>
 </article>
 <article class="batch">
-<button type="button" aria-expanded="false" aria-controls="batch2" onclick="toggleBatch(this,'batch2')">BATCH 2 · CLASS 6 &amp; 7 (ICSE)　＋</button>
-<div class="body"><div class="time">8:00 PM – 9:00 PM</div>All Subjects Revision<div class="fee"><span>Fee:</span> ₹1,020 / Month</div></div>
-<div class="details" id="batch2"><b>Batch 2 Details</b><p>Classes: 6 &amp; 7 (ICSE)</p><p>Timing: 8:00 PM – 9:00 PM</p><p>Coverage: All subjects revision</p><p>Monthly fee: ₹1,020</p><p>Special focus: Maths, Science, English &amp; Computer Applications</p><p>Maximum 10 students for personal attention.</p><a href="https://wa.me/919437733688?text=Hello%2C%20I%20want%20to%20enquire%20about%20EduCore%20Batch%202%20(Class%206%20%26%207%20ICSE)." style="color:#0754ad;font-weight:800">Enquire about this batch on WhatsApp</a></div>
+<button type="button" aria-expanded="false" aria-controls="details2" onclick="toggleDetails(this,'details2')"><span>Batch 2 · Class 6 &amp; 7 (ICSE)</span><span class="symbol">＋</span></button>
+<div class="details" id="details2"><p><strong>Board:</strong> ICSE</p><p><strong>Classes:</strong> 6 &amp; 7</p><p><strong>Timing:</strong> 8:00 PM – 9:00 PM</p><p><strong>Coverage:</strong> All subjects revision</p><p><strong>Monthly fee:</strong> ₹1,020</p><p><strong>Special focus:</strong> Maths, Science, English &amp; Computer Applications</p><p><strong>Batch strength:</strong> Maximum 10 students for personal attention</p><a class="enquire" href="https://wa.me/919437733688?text=Hello%2C%20I%20want%20to%20enquire%20about%20Batch%202%20Class%206%20%26%207%20ICSE%20at%20EduCore.">Enquire on WhatsApp</a></div>
 </article>
 <article class="batch">
-<button type="button" aria-expanded="false" aria-controls="batch3" onclick="toggleBatch(this,'batch3')">BATCH 3 · CLASS 8 (CBSE &amp; ICSE)　＋</button>
-<div class="body"><div class="time">9:00 PM – 10:00 PM</div>Exam &amp; Board Prep<div class="fee"><span>Fee:</span> ₹1,420 / Month</div></div>
-<div class="details" id="batch3"><b>Batch 3 Details</b><p>Classes: 8 (CBSE &amp; ICSE)</p><p>Timing: 9:00 PM – 10:00 PM</p><p>Coverage: Exam &amp; board preparation</p><p>Monthly fee: ₹1,420</p><p>Special focus: Maths, Science, English &amp; Computer Applications</p><p>Maximum 10 students for personal attention.</p><a href="https://wa.me/919437733688?text=Hello%2C%20I%20want%20to%20enquire%20about%20EduCore%20Batch%203%20(Class%208)." style="color:#0754ad;font-weight:800">Enquire about this batch on WhatsApp</a></div>
+<button type="button" aria-expanded="false" aria-controls="details3" onclick="toggleDetails(this,'details3')"><span>Batch 3 · Class 8 (CBSE &amp; ICSE)</span><span class="symbol">＋</span></button>
+<div class="details" id="details3"><p><strong>Boards:</strong> CBSE &amp; ICSE</p><p><strong>Class:</strong> 8</p><p><strong>Timing:</strong> 9:00 PM – 10:00 PM</p><p><strong>Coverage:</strong> Exam &amp; board preparation</p><p><strong>Monthly fee:</strong> ₹1,420</p><p><strong>Special focus:</strong> Maths, Science, English &amp; Computer Applications</p><p><strong>Batch strength:</strong> Maximum 10 students for personal attention</p><a class="enquire" href="https://wa.me/919437733688?text=Hello%2C%20I%20want%20to%20enquire%20about%20Batch%203%20Class%208%20at%20EduCore.">Enquire on WhatsApp</a></div>
 </article>
 </div>
 </section>
 <section class="features">
 <h2>What Students Get</h2>
-<ul>
-<li>Strict limit: only 10 students per batch for personal attention</li>
-<li>Weak-topic recovery &amp; chapter-wise daily practice</li>
-<li>Weekly mock tests &amp; previous years’ question papers</li>
-<li>Safe, well-lit &amp; easily accessible classroom environment</li>
-</ul>
+<ul><li>Strict limit: only 10 students per batch for personal attention</li><li>Weak-topic recovery &amp; chapter-wise daily practice</li><li>Weekly mock tests &amp; previous years’ question papers</li><li>Safe, well-lit &amp; easily accessible classroom environment</li></ul>
 </section>
 <section class="contact">
 <h2>Admissions Open for January!</h2>
 <div class="phone">Call / WhatsApp: <a href="tel:+919437733688">9437733688</a></div>
 <a class="cta" href="https://wa.me/919437733688?text=Hello%2C%20I%20want%20to%20know%20about%20EduCore%20tuition%20admission.">Chat on WhatsApp</a>
-<p class="small">Location: Sakhipara, Near Kalyani Fresh Mart, Sambalpur</p>
-<p class="small">Limited seats · Direct enrollment</p>
+<p class="small">Location: Sakhipara, Near Kalyani Fresh Mart, Sambalpur</p><p class="small">Limited seats · Direct enrollment</p>
 </section>
 </main>
 <div class="footer">EduCore · Tuition by Yashvardhan</div>
 <script>
-function toggleBatch(button,id){
+function toggleDetails(button,id){
  const panel=document.getElementById(id);
- const open=panel.classList.toggle('open');
- button.setAttribute('aria-expanded',String(open));
- button.innerHTML=button.innerHTML.replace(/[＋−]$/,'')+(open?'　−':'　＋');
+ const isOpen=panel.classList.toggle('open');
+ button.setAttribute('aria-expanded',String(isOpen));
+ button.querySelector('.symbol').textContent=isOpen?'−':'＋';
 }
 </script>
 </body>
