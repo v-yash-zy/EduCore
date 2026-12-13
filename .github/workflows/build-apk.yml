@@ -20,6 +20,9 @@ jobs:
         with:
           channel: stable
 
+      - name: Generate Android project
+        run: flutter create --platforms=android --project-name educore .
+
       - name: Install dependencies
         run: flutter pub get
 
@@ -31,4 +34,3 @@ jobs:
         with:
           name: EduCore-APK
           path: build/app/outputs/flutter-apk/app-release.apk
-          
