@@ -17,7 +17,10 @@ h2{color:var(--blue);margin:0 0 12px;font-size:1.55rem}
 .center{text-align:center}.classline{background:#0b4b91;color:white;border:2px solid var(--gold);border-radius:30px;padding:10px 16px;font-weight:800;font-size:1.25rem;margin:20px 0}
 .batches{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .batch{background:white;border:2px solid var(--gold);border-radius:15px;overflow:hidden;box-shadow:0 6px 18px #08254a12}
-.batch h3{margin:0;background:var(--blue);color:white;text-align:center;padding:9px}.batch .body{padding:15px;text-align:center}.time{font-weight:800;font-size:1.12rem}.fee{font-weight:800;margin-top:8px}.fee span{color:#a66b13}
+.batch button{display:block;width:100%;border:0;background:var(--blue);color:white;text-align:center;padding:12px 8px;font-size:1.15rem;font-weight:800;cursor:pointer}
+.batch button:focus-visible{outline:3px solid var(--gold);outline-offset:-4px}
+.batch .body{padding:15px;text-align:center}.time{font-weight:800;font-size:1.12rem}.fee{font-weight:800;margin-top:8px}.fee span{color:#a66b13}
+.details{display:none;text-align:left;border-top:1px solid #d9e4f2;padding:14px;background:#f8fbff}.details.open{display:block}.details p{margin:6px 0}.hint{color:var(--muted);font-size:.9rem;margin:4px 0 15px}
 ul{padding-left:22px;margin-bottom:0}li{margin:9px 0}.teacher{background:#fff7e8;border:1px solid #f0d08d;border-radius:30px;padding:12px 18px;display:inline-block;margin-top:16px}
 .contact{background:var(--navy);color:white;text-align:center;border:0}.contact h2{color:var(--gold)}.phone{font-size:clamp(1.3rem,5vw,2rem);font-weight:900}.contact a{color:white;text-decoration:none}.cta{display:inline-block;background:#1eaa70;padding:11px 18px;border-radius:30px;margin:12px 5px;font-weight:800}
 .small{color:#d8e5f5;font-size:.95rem}.footer{text-align:center;color:var(--muted);padding:12px;font-size:.85rem}
@@ -39,10 +42,23 @@ ul{padding-left:22px;margin-bottom:0}li{margin:9px 0}.teacher{background:#fff7e8
 </section>
 <section>
 <h2 class="center">Our Batches &amp; Monthly Fees</h2>
+<p class="hint center">Tap any batch to view its details.</p>
 <div class="batches">
-<article class="batch"><h3>BATCH 1</h3><div class="body"><b>CLASS 6 &amp; 7 (CBSE)</b><div class="time">7:00 PM – 8:00 PM</div>All Subjects Revision<div class="fee"><span>Fee:</span> ₹820 / Month</div></div></article>
-<article class="batch"><h3>BATCH 2</h3><div class="body"><b>CLASS 6 &amp; 7 (ICSE)</b><div class="time">8:00 PM – 9:00 PM</div>All Subjects Revision<div class="fee"><span>Fee:</span> ₹1,020 / Month</div></div></article>
-<article class="batch"><h3>BATCH 3</h3><div class="body"><b>CLASS 8 (CBSE &amp; ICSE)</b><div class="time">9:00 PM – 10:00 PM</div>Exam &amp; Board Prep<div class="fee"><span>Fee:</span> ₹1,420 / Month</div></div></article>
+<article class="batch">
+<button type="button" aria-expanded="false" aria-controls="batch1" onclick="toggleBatch(this,'batch1')">BATCH 1 · CLASS 6 &amp; 7 (CBSE)　＋</button>
+<div class="body"><div class="time">7:00 PM – 8:00 PM</div>All Subjects Revision<div class="fee"><span>Fee:</span> ₹820 / Month</div></div>
+<div class="details" id="batch1"><b>Batch 1 Details</b><p>Classes: 6 &amp; 7 (CBSE)</p><p>Timing: 7:00 PM – 8:00 PM</p><p>Coverage: All subjects revision</p><p>Monthly fee: ₹820</p><p>Special focus: Maths, Science, English &amp; Computer Applications</p><p>Maximum 10 students for personal attention.</p><a href="https://wa.me/919437733688?text=Hello%2C%20I%20want%20to%20enquire%20about%20EduCore%20Batch%201%20(Class%206%20%26%207%20CBSE)." style="color:#0754ad;font-weight:800">Enquire about this batch on WhatsApp</a></div>
+</article>
+<article class="batch">
+<button type="button" aria-expanded="false" aria-controls="batch2" onclick="toggleBatch(this,'batch2')">BATCH 2 · CLASS 6 &amp; 7 (ICSE)　＋</button>
+<div class="body"><div class="time">8:00 PM – 9:00 PM</div>All Subjects Revision<div class="fee"><span>Fee:</span> ₹1,020 / Month</div></div>
+<div class="details" id="batch2"><b>Batch 2 Details</b><p>Classes: 6 &amp; 7 (ICSE)</p><p>Timing: 8:00 PM – 9:00 PM</p><p>Coverage: All subjects revision</p><p>Monthly fee: ₹1,020</p><p>Special focus: Maths, Science, English &amp; Computer Applications</p><p>Maximum 10 students for personal attention.</p><a href="https://wa.me/919437733688?text=Hello%2C%20I%20want%20to%20enquire%20about%20EduCore%20Batch%202%20(Class%206%20%26%207%20ICSE)." style="color:#0754ad;font-weight:800">Enquire about this batch on WhatsApp</a></div>
+</article>
+<article class="batch">
+<button type="button" aria-expanded="false" aria-controls="batch3" onclick="toggleBatch(this,'batch3')">BATCH 3 · CLASS 8 (CBSE &amp; ICSE)　＋</button>
+<div class="body"><div class="time">9:00 PM – 10:00 PM</div>Exam &amp; Board Prep<div class="fee"><span>Fee:</span> ₹1,420 / Month</div></div>
+<div class="details" id="batch3"><b>Batch 3 Details</b><p>Classes: 8 (CBSE &amp; ICSE)</p><p>Timing: 9:00 PM – 10:00 PM</p><p>Coverage: Exam &amp; board preparation</p><p>Monthly fee: ₹1,420</p><p>Special focus: Maths, Science, English &amp; Computer Applications</p><p>Maximum 10 students for personal attention.</p><a href="https://wa.me/919437733688?text=Hello%2C%20I%20want%20to%20enquire%20about%20EduCore%20Batch%203%20(Class%208)." style="color:#0754ad;font-weight:800">Enquire about this batch on WhatsApp</a></div>
+</article>
 </div>
 </section>
 <section class="features">
@@ -63,5 +79,13 @@ ul{padding-left:22px;margin-bottom:0}li{margin:9px 0}.teacher{background:#fff7e8
 </section>
 </main>
 <div class="footer">EduCore · Tuition by Yashvardhan</div>
+<script>
+function toggleBatch(button,id){
+ const panel=document.getElementById(id);
+ const open=panel.classList.toggle('open');
+ button.setAttribute('aria-expanded',String(open));
+ button.innerHTML=button.innerHTML.replace(/[＋−]$/,'')+(open?'　−':'　＋');
+}
+</script>
 </body>
 </html>
