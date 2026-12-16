@@ -1,86 +1,239 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#08254a">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
-<title>EduCore | Tuition by Yashvardhan</title>
-<style>
-:root{--navy:#071d3a;--blue:#0754ad;--gold:#f4ae32;--ink:#10243b;--muted:#536477;--paper:#f7faff}
-*{box-sizing:border-box}body{margin:0;font-family:"Libre Baskerville",Georgia,"Times New Roman",serif;color:var(--ink);background:var(--paper);line-height:1.55}
-header{background:linear-gradient(135deg,#061a34,#0b4b91);color:#fff;padding:26px 18px 38px;text-align:center;border-bottom:5px solid var(--gold)}
-.pill{display:inline-block;background:var(--gold);color:#101820;border-radius:30px;padding:7px 18px;font-weight:800;font-size:.9rem}
-.brand{font-size:clamp(2.7rem,10vw,5rem);font-weight:900;letter-spacing:2px;margin:14px 0 0}.brand span{color:var(--gold)}
-header p{margin:3px 0;color:#eaf2ff}main{max-width:900px;margin:auto;padding:22px 16px}
-h2{color:var(--blue);margin:0 0 12px;font-size:1.55rem}
-.intro,.features,.contact{background:white;border:1px solid #d9e4f2;border-radius:18px;padding:22px;margin:0 0 20px;box-shadow:0 8px 24px #08254a0b}
-.center{text-align:center}.classline{background:#0b4b91;color:white;border:2px solid var(--gold);border-radius:30px;padding:10px 16px;font-weight:800;font-size:1.25rem;margin:20px 0}
-.batches{display:grid;grid-template-columns:1fr;gap:12px;max-width:650px;margin:auto}
-.batch{background:white;border:2px solid var(--gold);border-radius:15px;overflow:hidden;box-shadow:0 6px 18px #08254a12}
-.batch button{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:var(--blue);color:white;text-align:left;padding:18px 20px;font-size:1.12rem;font-weight:800;cursor:pointer}
-.batch button:focus-visible{outline:3px solid var(--gold);outline-offset:-4px}
-.symbol{font-size:1.5rem;color:#ffe0a0}.details{display:none;padding:18px 20px;background:#f8fbff;border-top:1px solid #d9e4f2}.details.open{display:block}
-.details p{margin:8px 0}.details strong{color:#0b4b91}.enquire{display:inline-block;color:white;background:#169b62;text-decoration:none;font-weight:800;padding:10px 15px;border-radius:24px;margin-top:10px}
-.hint{color:var(--muted);font-size:.92rem;margin:0 0 14px}
-ul{padding-left:22px;margin-bottom:0}li{margin:9px 0}.teacher{background:#fff7e8;border:1px solid #f0d08d;border-radius:30px;padding:12px 18px;display:inline-block;margin-top:16px}
-.contact{background:var(--navy);color:white;text-align:center;border:0}.contact h2{color:var(--gold)}.phone{font-size:clamp(1.3rem,5vw,2rem);font-weight:900}.contact a{color:white;text-decoration:none}.cta{display:inline-block;background:#1eaa70;padding:11px 18px;border-radius:30px;margin:12px 5px;font-weight:800}
-.small{color:#d8e5f5;font-size:.95rem}.footer{text-align:center;color:var(--muted);padding:12px;font-size:.85rem}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="description" content="Personal home tuition by YASH, B.Sc. Scholar at GM University. Classes 1 to 8 for CBSE and ICSE students." />
+  <title>EduCore | Personal Home Tuition by YASH</title>
+  <style>
+    :root{--blue:#2457e6;--blue-dark:#173db2;--ink:#14213d;--muted:#64748b;--line:#e8edf5;--pale:#f5f8ff;--green:#12805c;--shadow:0 18px 50px rgba(22,45,90,.09)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:86px}
+    body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;line-height:1.65}
+    a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
+    .container{width:min(1120px,calc(100% - 40px));margin:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.5px;font-size:1.18rem}
+    .brand-mark{width:39px;height:39px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:1.15rem;box-shadow:0 7px 18px #2457e638}
+    .brand small{display:block;font-size:.62rem;letter-spacing:1.8px;color:var(--muted);font-weight:750;margin-top:-3px}
+    .nav-links{display:flex;align-items:center;gap:25px;font-size:.9rem;color:#46536b;font-weight:650}
+    .nav-links a:hover{color:var(--blue)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:12px;padding:12px 19px;font-weight:750;cursor:pointer;transition:.2s; text-align:center}
+    .btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 20px #2457e62c}.btn-primary:hover{background:var(--blue-dark);transform:translateY(-2px)}
+    .btn-outline{border:1px solid #d8e1f0;background:#fff;color:var(--ink)}.btn-outline:hover{border-color:var(--blue);color:var(--blue)}
+    .menu-btn{display:none;background:#f1f5ff;border:0;border-radius:10px;padding:9px 12px;font-size:1.25rem}
+    .hero{padding:88px 0 76px;background:radial-gradient(ellipse at 85% 20%,#eaf0ff 0,transparent 38%),linear-gradient(180deg,#fff 0%,#fbfcff 100%);overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:55px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:99px;background:#edf3ff;color:var(--blue);font-size:.78rem;font-weight:800;letter-spacing:.5px}
+    .dot{width:7px;height:7px;border-radius:50%;background:#1fb981}
+    h1{font-size:clamp(2.7rem,6vw,4.8rem);line-height:1.06;letter-spacing:-3px;margin:22px 0 18px;font-weight:850}
+    h1 span{color:var(--blue)}.hero-copy{font-size:1.1rem;color:var(--muted);max-width:590px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .quick-facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;color:#526078;font-size:.87rem;font-weight:650}
+    .quick-facts span{display:flex;align-items:center;gap:7px}.check{color:var(--green);font-weight:900}
+    .hero-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:26px;padding:29px;box-shadow:var(--shadow);max-width:390px;margin-left:auto;width:100%}
+    .hero-icon{width:70px;height:70px;border-radius:21px;background:#edf3ff;display:grid;place-items:center;color:var(--blue);font-size:2rem;margin-bottom:20px}
+    .hero-card h2{font-size:1.55rem;letter-spacing:-.7px}.hero-card p{color:var(--muted);font-size:.93rem;margin-top:6px}
+    .mini-list{display:grid;gap:13px;margin-top:23px}.mini-row{display:flex;align-items:center;gap:12px;padding:12px;border-radius:13px;background:#f7f9fd;font-weight:700;font-size:.9rem}.mini-row b{color:var(--blue);font-size:1.1rem;width:25px;text-align:center}
+    section{padding:82px 0}.section-head{text-align:center;max-width:680px;margin:0 auto 42px}.kicker{color:var(--blue);font-size:.76rem;font-weight:850;letter-spacing:1.6px;text-transform:uppercase}.section-head h2{font-size:clamp(2rem,4vw,2.8rem);letter-spacing:-1.5px;line-height:1.15;margin:10px 0 12px}.section-head p{color:var(--muted)}
+    .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;align-items:center}.about-art{min-height:310px;border-radius:25px;background:linear-gradient(145deg,#edf3ff,#f8faff);display:grid;place-items:center;position:relative;overflow:hidden}.about-art:before,.about-art:after{content:"";position:absolute;border:1px solid #cbd9ff;border-radius:50%;width:240px;height:240px}.about-art:after{width:330px;height:330px}.art-symbol{z-index:1;width:118px;height:118px;border-radius:34px;background:#fff;box-shadow:var(--shadow);display:grid;place-items:center;font-size:3.4rem;color:var(--blue)}
+    .about-copy h3{font-size:1.8rem;letter-spacing:-.8px;margin-bottom:12px}.about-copy p{color:var(--muted);margin-bottom:13px}.credential{display:inline-flex;gap:8px;align-items:center;margin-top:10px;padding:10px 14px;background:#f1f5ff;border-radius:10px;color:#2448ad;font-weight:750;font-size:.88rem}
+    .soft{background:#f8faff}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.info-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;transition:.2s}.info-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#d6e1ff}.card-icon{width:47px;height:47px;border-radius:14px;background:#edf3ff;display:grid;place-items:center;color:var(--blue);font-size:1.35rem;margin-bottom:17px}.info-card h3{font-size:1.08rem;margin-bottom:7px}.info-card p{color:var(--muted);font-size:.91rem}
+    .subject-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.subject{border:1px solid var(--line);border-radius:14px;padding:17px;background:#fff;font-weight:750;display:flex;align-items:center;gap:10px}.subject span{color:var(--blue);font-size:1.1rem}
+    .fee-panel{max-width:760px;margin:auto;border:1px solid #dce6ff;background:linear-gradient(135deg,#f7f9ff,#fff);border-radius:22px;padding:35px;text-align:center}.fee-panel .price{font-size:2.1rem;font-weight:850;letter-spacing:-1px;color:var(--blue);margin:8px 0}.fee-panel p{color:var(--muted);max-width:570px;margin:0 auto 22px}
+    .schedule-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.schedule-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center}.schedule-item strong{display:block;font-size:1.15rem;margin:7px 0}.schedule-item small{color:var(--muted)}
+    .rating-wrap{max-width:760px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:var(--shadow)}.rating-summary{display:flex;justify-content:center;align-items:center;gap:15px;margin-bottom:25px}.rating-number{font-size:2.8rem;line-height:1;font-weight:850;letter-spacing:-2px}.stars{color:#f3ad28;letter-spacing:3px;font-size:1.25rem}.muted{color:var(--muted);font-size:.85rem}.rating-form{text-align:center;border-top:1px solid var(--line);padding-top:23px}.rating-form h3{font-size:1.08rem}.star-picker{display:flex;justify-content:center;gap:8px;margin:13px 0 20px}.star-picker button{background:none;border:0;font-size:2rem;color:#d5dbe6;cursor:pointer;transition:.15s;padding:0 3px}.star-picker button.active,.star-picker button:hover{color:#f3ad28}.tag-list{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:14px 0 20px}.tag{border:1px solid #dce3ef;background:#fff;border-radius:99px;padding:8px 13px;color:#526078;font-size:.86rem;font-weight:650;cursor:pointer}.tag.selected{border-color:#a9bfff;background:#edf3ff;color:#2448ad}.rating-note{margin-top:13px;color:var(--muted);font-size:.78rem}
+    .form-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:28px;align-items:start}.form-aside{background:#173baf;color:#fff;border-radius:22px;padding:29px;position:sticky;top:100px}.form-aside h3{font-size:1.65rem;line-height:1.2;margin:15px 0}.form-aside p{color:#d9e4ff;font-size:.93rem}.aside-points{display:grid;gap:14px;margin-top:25px;font-size:.9rem}.aside-points span{display:flex;gap:10px;align-items:center}.application-form{border:1px solid var(--line);border-radius:22px;padding:29px;background:#fff}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:grid;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:.86rem;font-weight:750;color:#34415b}.field input,.field select,.field textarea{width:100%;border:1px solid #dce3ee;border-radius:11px;padding:12px 13px;background:#fff;outline:none;color:var(--ink)}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2457e617}.field textarea{min-height:92px;resize:vertical}.required{color:#e14c4c}.form-help{color:var(--muted);font-size:.78rem;margin-top:12px}.submit-btn{width:100%;margin-top:18px}.contact-strip{background:#f0f5ff;border:1px solid #dce6ff;border-radius:18px;padding:25px;display:flex;justify-content:space-between;align-items:center;gap:20px}.contact-strip h3{font-size:1.3rem}.contact-strip p{color:var(--muted);font-size:.9rem}
+    footer{background:#101d38;color:#fff;padding:34px 0}.footer-row{display:flex;align-items:center;justify-content:space-between;gap:20px}.footer-row p{color:#b8c4dc;font-size:.84rem}.footer-links{display:flex;gap:17px;color:#dce5f7;font-size:.86rem}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#14213d;color:#fff;padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);z-index:50;font-size:.9rem;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:850px){.nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:18px 22px;flex-direction:column;align-items:flex-start;gap:16px}.nav-links.open{display:flex}.menu-btn{display:block}.nav>.btn{display:none}.hero-grid,.about-grid,.form-layout{grid-template-columns:1fr}.hero{padding:65px 0}.hero-card{margin:0;max-width:100%}.about-art{min-height:230px}.cards{grid-template-columns:repeat(2,1fr)}.subject-grid{grid-template-columns:repeat(2,1fr)}.form-aside{position:static}.schedule-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:560px){.container{width:min(100% - 30px,1120px)}section{padding:62px 0}.hero{padding:54px 0}.hero-grid{gap:35px}h1{letter-spacing:-2px}.quick-facts{gap:12px;flex-direction:column}.cards{grid-template-columns:1fr}.subject-grid{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.application-form,.rating-wrap,.fee-panel{padding:21px}.schedule-grid{grid-template-columns:1fr}.contact-strip,.footer-row{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}.rating-summary{flex-wrap:wrap}}
+  </style>
 </head>
 <body>
-<header>
-<div class="pill">ANNUAL EXAM REVISION &amp; FOUNDATION BATCHES · STARTING JANUARY</div>
-<div class="brand">EDU<span>CORE</span></div>
-<p><b>CRASH COURSE &amp; FOUNDATION FOR ICSE &amp; CBSE</b></p>
-<p>Comprehensive Exam Prep · Personal Attention</p>
-</header>
-<main>
-<section class="intro center">
-<div class="classline">ICSE &amp; CBSE | CLASSES 6 TO 8</div>
-<h2>All Subjects Covered</h2>
-<p>Special focus: Maths, Science, English &amp; Computer Applications</p>
-<div class="teacher"><b>Taught by Yashvardhan</b><br>B.Sc. Computer Science Scholar, GM University (Sambalpur)</div>
-</section>
-<section>
-<h2 class="center">Choose Your Batch</h2>
-<p class="hint center">Tap a batch name to view fees, timing and other details.</p>
-<div class="batches">
-<article class="batch">
-<button type="button" aria-expanded="false" aria-controls="details1" onclick="toggleDetails(this,'details1')"><span>Batch 1 · Class 6 &amp; 7 (CBSE)</span><span class="symbol">＋</span></button>
-<div class="details" id="details1"><p><strong>Board:</strong> CBSE</p><p><strong>Classes:</strong> 6 &amp; 7</p><p><strong>Timing:</strong> 7:00 PM – 8:00 PM</p><p><strong>Coverage:</strong> All subjects revision</p><p><strong>Monthly fee:</strong> ₹820</p><p><strong>Special focus:</strong> Maths, Science, English &amp; Computer Applications</p><p><strong>Batch strength:</strong> Maximum 10 students for personal attention</p><a class="enquire" href="https://wa.me/919437733688?text=Hello%2C%20I%20want%20to%20enquire%20about%20Batch%201%20Class%206%20%26%207%20CBSE%20at%20EduCore.">Enquire on WhatsApp</a></div>
-</article>
-<article class="batch">
-<button type="button" aria-expanded="false" aria-controls="details2" onclick="toggleDetails(this,'details2')"><span>Batch 2 · Class 6 &amp; 7 (ICSE)</span><span class="symbol">＋</span></button>
-<div class="details" id="details2"><p><strong>Board:</strong> ICSE</p><p><strong>Classes:</strong> 6 &amp; 7</p><p><strong>Timing:</strong> 8:00 PM – 9:00 PM</p><p><strong>Coverage:</strong> All subjects revision</p><p><strong>Monthly fee:</strong> ₹1,020</p><p><strong>Special focus:</strong> Maths, Science, English &amp; Computer Applications</p><p><strong>Batch strength:</strong> Maximum 10 students for personal attention</p><a class="enquire" href="https://wa.me/919437733688?text=Hello%2C%20I%20want%20to%20enquire%20about%20Batch%202%20Class%206%20%26%207%20ICSE%20at%20EduCore.">Enquire on WhatsApp</a></div>
-</article>
-<article class="batch">
-<button type="button" aria-expanded="false" aria-controls="details3" onclick="toggleDetails(this,'details3')"><span>Batch 3 · Class 8 (CBSE &amp; ICSE)</span><span class="symbol">＋</span></button>
-<div class="details" id="details3"><p><strong>Boards:</strong> CBSE &amp; ICSE</p><p><strong>Class:</strong> 8</p><p><strong>Timing:</strong> 9:00 PM – 10:00 PM</p><p><strong>Coverage:</strong> Exam &amp; board preparation</p><p><strong>Monthly fee:</strong> ₹1,420</p><p><strong>Special focus:</strong> Maths, Science, English &amp; Computer Applications</p><p><strong>Batch strength:</strong> Maximum 10 students for personal attention</p><a class="enquire" href="https://wa.me/919437733688?text=Hello%2C%20I%20want%20to%20enquire%20about%20Batch%203%20Class%208%20at%20EduCore.">Enquire on WhatsApp</a></div>
-</article>
-</div>
-</section>
-<section class="features">
-<h2>What Students Get</h2>
-<ul><li>Strict limit: only 10 students per batch for personal attention</li><li>Weak-topic recovery &amp; chapter-wise daily practice</li><li>Weekly mock tests &amp; previous years’ question papers</li><li>Safe, well-lit &amp; easily accessible classroom environment</li></ul>
-</section>
-<section class="contact">
-<h2>Admissions Open for January!</h2>
-<div class="phone">Call / WhatsApp: <a href="tel:+919437733688">9437733688</a></div>
-<a class="cta" href="https://wa.me/919437733688?text=Hello%2C%20I%20want%20to%20know%20about%20EduCore%20tuition%20admission.">Chat on WhatsApp</a>
-<p class="small">Location: Sakhipara, Near Kalyani Fresh Mart, Sambalpur</p><p class="small">Limited seats · Direct enrollment</p>
-</section>
-</main>
-<div class="footer">EduCore · Tuition by Yashvardhan</div>
-<script>
-function toggleDetails(button,id){
- const panel=document.getElementById(id);
- const isOpen=panel.classList.toggle('open');
- button.setAttribute('aria-expanded',String(isOpen));
- button.querySelector('.symbol').textContent=isOpen?'−':'＋';
-}
-</script>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="EduCore home"><span class="brand-mark">E</span><span>EduCore<small>BY YASH</small></span></a>
+      <nav class="nav-links" id="navLinks"><a href="#about">About</a><a href="#classes">Classes</a><a href="#subjects">Subjects</a><a href="#fees">Fees & Timings</a><a href="#reviews">Reviews</a><a href="#apply">Apply Online</a></nav>
+      <a class="btn btn-primary" href="tel:9437733688">Call for Availability</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> PERSONAL HOME TUITION</div>
+          <h1>Learn Smart.<br><span>Think Better.</span><br>Grow Further.</h1>
+          <p class="hero-copy">Interactive and concept-focused learning for school students. Build confidence, strengthen fundamentals, and make learning enjoyable with YASH.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#apply">Apply for Tuition <span>→</span></a><a class="btn btn-outline" href="tel:9437733688">☎ Call for Availability</a></div>
+          <div class="quick-facts"><span><b class="check">✓</b> Classes 1–8</span><span><b class="check">✓</b> CBSE & ICSE</span><span><b class="check">✓</b> Home Tuition</span></div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-icon">✦</div>
+          <h2>Personal attention.<br>Stronger concepts.</h2>
+          <p>Learning designed around the student's understanding and pace.</p>
+          <div class="mini-list"><div class="mini-row"><b>01</b> Interactive teaching</div><div class="mini-row"><b>02</b> Clear concept explanations</div><div class="mini-row"><b>03</b> Special focus on Maths & Science</div><div class="mini-row"><b>04</b> Computer learning</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-art"><div class="art-symbol">✎</div></div>
+        <div class="about-copy"><div class="kicker">ABOUT THE TUTOR</div><h3>Hi, I'm YASH.</h3><p>I'm a B.Sc. Scholar at GM University, passionate about making learning simple, interactive, and meaningful for school students.</p><p>My teaching approach encourages students to participate, ask questions, and understand concepts instead of simply memorising them. I focus on creating a comfortable learning environment where every student can learn with confidence.</p><div class="credential">✦ B.Sc. Scholar · GM University</div></div>
+      </div>
+    </section>
+
+    <section class="soft" id="classes">
+      <div class="container"><div class="section-head"><div class="kicker">CLASSES & BOARDS</div><h2>Learning support for Classes 1–8</h2><p>Personal home tuition for students following the CBSE and ICSE curriculum.</p></div>
+        <div class="cards"><article class="info-card"><div class="card-icon">▤</div><h3>Classes 1 to 8</h3><p>Learning support for primary and middle-school students, with attention to their class-level concepts.</p></article><article class="info-card"><div class="card-icon">◎</div><h3>CBSE Board</h3><p>Concept-based learning aligned with the student's CBSE school curriculum.</p></article><article class="info-card"><div class="card-icon">◇</div><h3>ICSE Board</h3><p>Guided learning and subject support for students studying under the ICSE curriculum.</p></article></div>
+      </div>
+    </section>
+
+    <section id="subjects">
+      <div class="container"><div class="section-head"><div class="kicker">SUBJECTS</div><h2>All subjects. Extra focus where it matters.</h2><p>Support across school subjects, with special attention to building strong fundamentals in key areas.</p></div>
+        <div class="subject-grid"><div class="subject"><span>∑</span> Mathematics</div><div class="subject"><span>⚛</span> Science</div><div class="subject"><span>⌘</span> Computer</div><div class="subject"><span>✎</span> English</div><div class="subject"><span>文</span> Languages</div><div class="subject"><span>▤</span> Social Studies</div><div class="subject"><span>＋</span> Other school subjects</div><div class="subject"><span>★</span> All subjects</div></div>
+        <p style="text-align:center;color:var(--muted);font-size:.85rem;margin-top:18px">Special focus: Computer, Mathematics and Science.</p>
+      </div>
+    </section>
+
+    <section class="soft" id="fees">
+      <div class="container"><div class="section-head"><div class="kicker">FEES & TIMINGS</div><h2>Flexible tuition arrangements</h2><p>Tuition plans are discussed based on the student's class, board, requirements and home location.</p></div>
+        <div class="fee-panel"><div class="kicker">MONTHLY TUITION FEES</div><div class="price">Contact for Details</div><p>Fees may vary depending on class, board and travel distance. Negotiation is welcome. Get in touch to discuss the details.</p><a class="btn btn-primary" href="tel:9437733688">Call for Fee Details</a></div>
+        <div class="schedule-grid" style="max-width:850px;margin:22px auto 0"><div class="schedule-item"><div class="card-icon" style="margin:0 auto">▦</div><strong>Monday – Saturday</strong><small>Tuition days</small></div><div class="schedule-item"><div class="card-icon" style="margin:0 auto">◷</div><strong>1.5 – 2 Hours</strong><small>Per student</small></div><div class="schedule-item"><div class="card-icon" style="margin:0 auto">⌖</div><strong>Up to 20 km</strong><small>From Sakhipara · Home tuition</small></div></div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="container"><div class="section-head"><div class="kicker">STUDENT FEEDBACK</div><h2>Your feedback matters</h2><p>Share a quick rating about the learning experience.</p></div>
+        <div class="rating-wrap">
+          <div class="rating-summary"><div class="rating-number" id="averageRating">4.8</div><div><div class="stars" id="averageStars">★★★★★</div><div class="muted"><span id="ratingCount">0</span> submitted ratings</div></div></div>
+          <div class="rating-form"><h3>How would you describe the teaching?</h3><div class="star-picker" id="starPicker" aria-label="Choose a star rating"><button type="button" data-value="1" aria-label="1 star">★</button><button type="button" data-value="2" aria-label="2 stars">★</button><button type="button" data-value="3" aria-label="3 stars">★</button><button type="button" data-value="4" aria-label="4 stars">★</button><button type="button" data-value="5" aria-label="5 stars">★</button></div>
+            <h3>Choose the qualities that fit</h3><div class="tag-list" id="feedbackTags"><button class="tag" type="button">Interactive</button><button class="tag" type="button">Friendly</button><button class="tag" type="button">Strict</button><button class="tag" type="button">Explains Clearly</button><button class="tag" type="button">Patient</button><button class="tag" type="button">Helpful</button><button class="tag" type="button">Disciplined</button><button class="tag" type="button">Concept Focused</button></div>
+            <button class="btn btn-primary" id="submitRating" type="button">Submit Rating</button><p class="rating-note">4.8 is an initial display example, not a verified review score. New ratings are saved only in this browser.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft" id="apply">
+      <div class="container"><div class="section-head"><div class="kicker">ONLINE ADMISSION ENQUIRY</div><h2>Start your learning journey</h2><p>Fill in the details below. Your application will open as a pre-filled WhatsApp message to YASH.</p></div>
+        <div class="form-layout">
+          <aside class="form-aside"><div style="font-size:2rem">✦</div><h3>Let's find the right learning plan for you.</h3><p>Share the student's class, board and locality so tuition availability can be checked.</p><div class="aside-points"><span>✓ Classes 1 to 8</span><span>✓ CBSE & ICSE</span><span>✓ Home tuition near Sakhipara</span><span>✓ Up to 20 km service area</span></div></aside>
+          <form class="application-form" id="admissionForm">
+            <div class="form-grid">
+              <div class="field"><label for="studentName">Student's full name <i class="required">*</i></label><input id="studentName" name="studentName" required maxlength="80" placeholder="Enter student's name" /></div>
+              <div class="field"><label for="guardianName">Parent / Guardian name <i class="required">*</i></label><input id="guardianName" name="guardianName" required maxlength="80" placeholder="Enter parent or guardian name" /></div>
+              <div class="field"><label for="className">Class <i class="required">*</i></label><select id="className" name="className" required><option value="">Select class</option><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option></select></div>
+              <div class="field"><label for="board">Board <i class="required">*</i></label><select id="board" name="board" required><option value="">Select board</option><option>CBSE</option><option>ICSE</option></select></div>
+              <div class="field full"><label for="school">School name</label><input id="school" name="school" maxlength="120" placeholder="Enter school name (optional)" /></div>
+              <div class="field full"><label for="area">Home area / locality <i class="required">*</i></label><input id="area" name="area" required maxlength="120" placeholder="Enter area or locality" /></div>
+              <div class="field full"><label for="parentPhone">Parent / Guardian mobile number <i class="required">*</i></label><input id="parentPhone" name="parentPhone" type="tel" inputmode="tel" required pattern="[0-9+() -]{10,18}" maxlength="18" placeholder="Parent's contact number" /></div>
+              <div class="field full"><label for="subjectsNeeded">Subjects required</label><input id="subjectsNeeded" name="subjectsNeeded" maxlength="150" placeholder="e.g. All subjects, Maths and Science" /></div>
+              <div class="field full"><label for="timing">Preferred tuition timing</label><input id="timing" name="timing" maxlength="100" placeholder="e.g. 4 PM to 6 PM" /></div>
+              <div class="field full"><label for="message">Additional message (optional)</label><textarea id="message" name="message" maxlength="500" placeholder="Any learning requirements or details you'd like to share"></textarea></div>
+            </div>
+            <button class="btn btn-primary submit-btn" type="submit">Send Application on WhatsApp <span>↗</span></button>
+            <p class="form-help">The application will open in WhatsApp. Please review the message and press Send. No student phone number is requested.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container"><div class="contact-strip"><div><div class="kicker">HAVE A QUESTION?</div><h3>Check tuition availability</h3><p>Call YASH to discuss classes, fees and home tuition availability.</p></div><a class="btn btn-primary" href="tel:9437733688">☎ 9437733688</a></div></div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-row"><div><a class="brand" href="#home" style="color:#fff"><span class="brand-mark">E</span><span>EduCore<small style="color:#b8c4dc">BY YASH</small></span></a><p style="margin-top:12px">Personal Home Tuition · Sakhipara</p></div><div class="footer-links"><a href="#about">About</a><a href="#apply">Apply Online</a><a href="tel:9437733688">Contact</a></div><p>© <span id="year"></span> EduCore. All rights reserved.</p></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const WHATSAPP_NUMBER = '919437733688';
+    const PHONE_NUMBER = '9437733688';
+    const $ = (selector) => document.querySelector(selector);
+    $('#year').textContent = new Date().getFullYear();
+
+    // Mobile navigation
+    $('#menuBtn').addEventListener('click', () => $('#navLinks').classList.toggle('open'));
+    document.querySelectorAll('#navLinks a').forEach(link => link.addEventListener('click', () => $('#navLinks').classList.remove('open')));
+
+    // Small on-page notification
+    let toastTimer;
+    function showToast(message) {
+      const toast = $('#toast'); toast.textContent = message; toast.classList.add('show');
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    // Admission form: creates a WhatsApp message. The visitor must press Send in WhatsApp.
+    $('#admissionForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      if (!this.reportValidity()) return;
+      const data = new FormData(this);
+      const fields = [
+        ['Student Name', data.get('studentName')],
+        ['Parent / Guardian Name', data.get('guardianName')],
+        ['Class', data.get('className')],
+        ['Board', data.get('board')],
+        ['School', data.get('school') || 'Not provided'],
+        ['Home Area / Locality', data.get('area')],
+        ['Parent / Guardian Mobile', data.get('parentPhone')],
+        ['Subjects Required', data.get('subjectsNeeded') || 'Not specified'],
+        ['Preferred Timing', data.get('timing') || 'Not specified'],
+        ['Additional Message', data.get('message') || 'None']
+      ];
+      const message = 'Hello YASH! I would like to enquire about home tuition.\n\n' + fields.map(([label,value]) => `${label}: ${value}`).join('\n') + '\n\nPlease let me know about availability and fees. Thank you.';
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    // Local-only feedback demo. Ratings are stored on this browser/device only.
+    let selectedRating = 0;
+    const ratingKey = 'educore_yash_local_ratings_v1';
+    let selectedTags = new Set();
+    const starButtons = [...document.querySelectorAll('#starPicker button')];
+    function paintStars() {
+      starButtons.forEach(button => button.classList.toggle('active', Number(button.dataset.value) <= selectedRating));
+    }
+    starButtons.forEach(button => button.addEventListener('click', () => {
+      selectedRating = Number(button.dataset.value); paintStars();
+    }));
+    document.querySelectorAll('#feedbackTags .tag').forEach(button => button.addEventListener('click', () => {
+      const value = button.textContent.trim();
+      if (selectedTags.has(value)) selectedTags.delete(value); else selectedTags.add(value);
+      button.classList.toggle('selected', selectedTags.has(value));
+    }));
+    function getRatings() {
+      try { return JSON.parse(localStorage.getItem(ratingKey) || '[]'); }
+      catch { return []; }
+    }
+    function renderRatings() {
+      const ratings = getRatings();
+      const average = ratings.length ? ratings.reduce((sum, item) => sum + item.rating, 0) / ratings.length : 4.8;
+      $('#averageRating').textContent = average.toFixed(1);
+      $('#ratingCount').textContent = ratings.length;
+      const rounded = Math.round(average);
+      $('#averageStars').textContent = ratings.length ? ('★'.repeat(rounded) + '☆'.repeat(5-rounded)) : '★★★★★';
+    }
+    $('#submitRating').addEventListener('click', () => {
+      if (!selectedRating) { showToast('Please select a star rating first.'); return; }
+      const ratings = getRatings();
+      ratings.push({ rating: selectedRating, tags: [...selectedTags], createdAt: new Date().toISOString() });
+      try {
+        localStorage.setItem(ratingKey, JSON.stringify(ratings));
+        renderRatings();
+        selectedRating = 0; selectedTags.clear(); paintStars();
+        document.querySelectorAll('#feedbackTags .tag').forEach(button => button.classList.remove('selected'));
+        showToast('Thank you! Your feedback has been recorded on this browser.');
+      } catch {
+        showToast('Could not save feedback in this browser.');
+      }
+    });
+    renderRatings();
+  </script>
 </body>
 </html>
