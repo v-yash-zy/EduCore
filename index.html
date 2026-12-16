@@ -56,7 +56,7 @@
   <header class="topbar">
     <div class="container nav">
       <a class="brand" href="#home" aria-label="EduCore home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 13.5C13.8 11.3 19.7 12.2 24 16.2V38C19.6 34.1 13.8 33.1 7 35.3V13.5Z" fill="white" fill-opacity=".96"/><path d="M41 13.5C34.2 11.3 28.3 12.2 24 16.2V38C28.4 34.1 34.2 33.1 41 35.3V13.5Z" fill="#DCE8FF"/><path d="M24 16V38" stroke="#2457E6" stroke-width="2" stroke-linecap="round"/><path d="M15 20.5L19.5 22M15 26L19.5 27.5M33 20.5L28.5 22M33 26L28.5 27.5" stroke="#2457E6" stroke-width="1.8" stroke-linecap="round"/><path d="M24 5L27 8L24 11L21 8L24 5Z" fill="#FFD166" stroke="white" stroke-width="1"/></svg></span><span>EduCore<small>BY YASH</small></span></a>
-      <nav class="nav-links" id="navLinks"><a href="#about">About</a><a href="#classes">Classes</a><a href="#subjects">Subjects</a><a href="#fees">Fees & Timings</a><a href="#reviews">Feedback</a><a href="#apply">Apply Online</a></nav>
+      <nav class="nav-links" id="navLinks"><a href="#about">About</a><a href="#classes">Classes</a><a href="#subjects">Subjects</a><a href="#fees">Fees & Timings</a><a href="#payment">Payment</a><a href="#reviews">Feedback</a><a href="#apply">Apply Online</a></nav>
       <a class="btn btn-primary" href="tel:9437733688">Call for Availability</a>
       <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
     </div>
@@ -68,7 +68,7 @@
         <div>
           <div class="eyebrow"><span class="dot"></span> PERSONAL HOME TUITION</div>
           <h1>Learn Smart.<br><span>Think Better.</span><br>Grow Further.</h1>
-          <p class="hero-copy">Interactive and concept-focused learning for school students. Build confidence, strengthen fundamentals, and make learning enjoyable.</p>
+          <p class="hero-copy">Interactive and concept-focused learning for school students. Build confidence, strengthen fundamentals, and make learning enjoyable with YASH.</p>
           <div class="hero-actions"><a class="btn btn-primary" href="#apply">Apply for Tuition <span>→</span></a><a class="btn btn-outline" href="tel:9437733688">☎ Call for Availability</a></div>
           <div class="quick-facts"><span><b class="check">✓</b> Classes 1–8</span><span><b class="check">✓</b> CBSE & ICSE</span><span><b class="check">✓</b> Home Tuition</span></div>
         </div>
@@ -105,6 +105,22 @@
       <div class="container"><div class="section-head"><div class="kicker">FEES & TIMINGS</div><h2>Flexible tuition arrangements</h2><p>Tuition plans are discussed based on the student's class, board, requirements and home location.</p></div>
         <div class="fee-panel"><div class="kicker">MONTHLY TUITION FEES</div><div class="price">Contact for Details</div><p>Fees may vary depending on class, board and travel distance. Negotiation is welcome. Get in touch to discuss the details.</p><a class="btn btn-primary" href="tel:9437733688">Call for Fee Details</a></div>
         <div class="schedule-grid" style="max-width:850px;margin:22px auto 0"><div class="schedule-item"><div class="card-icon" style="margin:0 auto">▦</div><strong>Monday – Saturday</strong><small>Tuition days</small></div><div class="schedule-item"><div class="card-icon" style="margin:0 auto">◷</div><strong>1.5 – 2 Hours</strong><small>Per student</small></div><div class="schedule-item"><div class="card-icon" style="margin:0 auto">⌖</div><strong>Up to 20 km</strong><small>From Sakhipara · Home tuition</small></div></div>
+      </div>
+    </section>
+
+    <section id="payment">
+      <div class="container">
+        <div class="section-head"><div class="kicker">ONLINE FEE PAYMENT</div><h2>Pay Tuition Fees</h2><p>Enter the student's name and payment amount. Your preferred UPI app may open with the payment details pre-filled.</p></div>
+        <form class="application-form" id="paymentForm" style="max-width:700px;margin:0 auto">
+          <div class="form-grid">
+            <div class="field full"><label for="paymentStudentName">Student name <i class="required">*</i></label><input id="paymentStudentName" name="paymentStudentName" required maxlength="80" placeholder="Enter student's name" autocomplete="name" /></div>
+            <div class="field full"><label for="paymentAmount">Amount (INR) <i class="required">*</i></label><input id="paymentAmount" name="paymentAmount" type="number" inputmode="decimal" min="1" max="100000" step="1" required placeholder="Enter amount in ₹" /></div>
+            <div class="field full"><label for="paymentNote">Optional message</label><textarea id="paymentNote" name="paymentNote" maxlength="120" placeholder="e.g. Class 5 tuition fees - December"></textarea></div>
+          </div>
+          <button class="btn btn-primary submit-btn" type="submit">Proceed to UPI Payment <span>↗</span></button>
+          <p class="form-help">UPI ID: <strong>itzyash882@okicici</strong>. Student name and message will be included in the transaction note where supported by the UPI app. Please verify the recipient and amount in your UPI app before authorising payment. Never share your UPI PIN.</p>
+          <p class="form-help">This button opens a UPI payment app; it does not verify whether a payment was successful.</p>
+        </form>
       </div>
     </section>
 
@@ -179,7 +195,28 @@
       clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
     }
 
+    // UPI payment: opens a compatible UPI app with the entered amount and note.
+    $('#paymentForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const studentName = $('#paymentStudentName').value.trim();
+      const amount = Number($('#paymentAmount').value);
+      const optionalMessage = $('#paymentNote').value.trim();
 
+      if (!studentName || !Number.isFinite(amount) || amount <= 0 || amount > 100000) {
+        showToast('Please enter a valid student name and payment amount.');
+        return;
+      }
+
+      const transactionNote = [studentName, optionalMessage].filter(Boolean).join(' - ').slice(0, 100);
+      const upiParams = new URLSearchParams({
+        pa: 'itzyash882@okicici',
+        pn: 'YASH',
+        am: amount.toFixed(2),
+        cu: 'INR',
+        tn: transactionNote
+      });
+      window.location.href = 'upi://pay?' + upiParams.toString();
+    });
 
   </script>
 </body>
